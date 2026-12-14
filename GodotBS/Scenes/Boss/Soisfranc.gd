@@ -256,4 +256,3 @@ func desactiver(booleen):
 	else:
 		visible = true
 		$Arealuffy/CollisionCorps.disabled = false
-

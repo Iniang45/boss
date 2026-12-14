@@ -1,0 +1,87 @@
+[gd_scene load_steps=9 format=3 uid="uid://ckn6ruirxumq7"]
+
+[ext_resource type="PackedScene" uid="uid://bwdk0puglsy5i" path="res://Assets/Ylhan/tile_map_ylhan_2.tscn" id="1_ncdu8"]
+[ext_resource type="Script" path="res://Scenes/Boss/Ylhan/main_boss_phase_2.gd" id="1_ua3y1"]
+[ext_resource type="PackedScene" uid="uid://c7t387c8qj6r1" path="res://Scenes/Player/player.tscn" id="2_ro81c"]
+[ext_resource type="Texture2D" uid="uid://bkoig2a7j4kj4" path="res://Assets/GrosLuffy/BULLE RONDE.png" id="3_ift82"]
+[ext_resource type="Texture2D" uid="uid://b5jygegg5qm2v" path="res://Assets/GrosLuffy/GROS CHEVALIER UPDATE.png" id="4_uy18o"]
+[ext_resource type="FontFile" uid="uid://b1m66ejr2el7w" path="res://Assets/Fonts/snubnose DEMO.otf" id="5_x0adk"]
+[ext_resource type="FontFile" uid="uid://dqcdcqwtm3udd" path="res://Assets/Fonts/Ghost theory 1.ttf" id="6_hohgc"]
+[ext_resource type="PackedScene" uid="uid://62ncqc8q6syj" path="res://Scenes/cutscene/cinematique_2.tscn" id="8_pricd"]
+
+[node name="main_boss_phase_2" type="Node2D" node_paths=PackedStringArray("cam", "moi", "BossScene", "gameOver", "Cinematiques")]
+script = ExtResource("1_ua3y1")
+cam = NodePath("Node/Camera2D")
+moi = NodePath("Player")
+BossScene = NodePath("TileMap_Ylhan2")
+gameOver = NodePath("Node/Camera2D/gameOver")
+Cinematiques = [NodePath("Cinematique2")]
+lookAt = true
+
+[node name="TileMap_Ylhan2" parent="." instance=ExtResource("1_ncdu8")]
+visible = false
+
+[node name="Player" parent="." groups=["Joueur"] instance=ExtResource("2_ro81c")]
+visible = false
+position = Vector2(530, 426)
+
+[node name="Node" type="Node" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="Node"]
+position = Vector2(575, 338)
+
+[node name="gameOver" type="TextureButton" parent="Node/Camera2D"]
+visible = false
+z_index = 1
+offset_left = -424.0
+offset_top = -401.0
+offset_right = 1624.0
+offset_bottom = 1647.0
+scale = Vector2(0.4, 0.4)
+texture_normal = ExtResource("3_ift82")
+
+[node name="gameOverPerso" type="TextureRect" parent="Node/Camera2D/gameOver"]
+layout_mode = 0
+offset_left = 1016.0
+offset_top = 68.0
+offset_right = 1656.0
+offset_bottom = 708.0
+texture = ExtResource("4_uy18o")
+
+[node name="gameOverPhrase" type="Label" parent="Node/Camera2D/gameOver"]
+layout_mode = 0
+offset_left = 568.0
+offset_top = 672.0
+offset_right = 1500.0
+offset_bottom = 1320.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_x0adk")
+theme_override_font_sizes/font_size = 120
+text = "Imbeciles, nul ne peut fuir l'infini."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="retry" type="Label" parent="Node/Camera2D/gameOver"]
+layout_mode = 0
+offset_left = 576.0
+offset_top = 1124.0
+offset_right = 1508.0
+offset_bottom = 1772.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_hohgc")
+theme_override_font_sizes/font_size = 120
+text = "click to retry"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Cinematique2" parent="." instance=ExtResource("8_pricd")]
+offset_top = 7.0
+offset_bottom = 7.0
+
+[connection signal="touchePlayer" from="TileMap_Ylhan2" to="." method="_on_tile_map_ylhan_2_touche_player"]
+[connection signal="fini" from="Cinematique2" to="." method="_on_cinematique_2_fini"]
+
+[editable path="Cinematique2"]
+[editable path="Cinematique2/TileMap/Ylhan"]

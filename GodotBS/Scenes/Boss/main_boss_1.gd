@@ -192,7 +192,8 @@ func cinematiqueIntroEnd():
 	BossScene.boss.position = Vector2(550,305)
 	BossScene.boss.visible = true
 	BossScene.pause = false 
-	BossScene.boss.changer_etat(BossScene.boss.states.idle)
+	if BossScene.boss.has_method("changer_etat"):
+		BossScene.boss.changer_etat(BossScene.boss.states.idle)
 	
 	
 	
@@ -209,5 +210,3 @@ func connectSignals(noeud):
 				noeud.connect(signalName, Callable(self, targetMethod))
 				print("Signal connecté avec succès : ", signalName, " -> ", targetMethod)
 	
-
-

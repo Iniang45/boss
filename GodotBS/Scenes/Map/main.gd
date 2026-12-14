@@ -43,8 +43,3 @@ func lancementBoss1():
 	add_child(new_boss1)
 	new_boss1.changeCam()
 	new_boss1.victoire.connect(caseDepart)
-
-
-
-
-

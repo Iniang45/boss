@@ -1,0 +1,106 @@
+[gd_scene load_steps=7 format=3 uid="uid://yl0gqugvniwa"]
+
+[ext_resource type="Script" path="res://BossYlhan.gd" id="1_eu8a5"]
+[ext_resource type="Texture2D" uid="uid://crxqdogjo5050" path="res://Assets/GoofyAssets/LIBEREZ FRANCOIS (1).png" id="2_m5v5o"]
+[ext_resource type="AudioStream" uid="uid://e1gatamfpw3w" path="res://Music/Spider-Man The Animated Series (Genesis) Music - Fun House.mp3" id="3_0ecw0"]
+[ext_resource type="Texture2D" uid="uid://bkoig2a7j4kj4" path="res://Assets/GrosLuffy/BULLE RONDE.png" id="3_y1jrt"]
+[ext_resource type="FontFile" uid="uid://dqcdcqwtm3udd" path="res://Assets/Fonts/Ghost theory 1.ttf" id="4_mue4o"]
+[ext_resource type="FontFile" uid="uid://b1m66ejr2el7w" path="res://Assets/Fonts/snubnose DEMO.otf" id="6_ke61b"]
+
+[node name="BossYlhan" type="Node"]
+script = ExtResource("1_eu8a5")
+
+[node name="StartUI" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_m5v5o")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="StartUI"]
+stream = ExtResource("3_0ecw0")
+autoplay = true
+
+[node name="Bulle" type="TextureButton" parent="StartUI"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 668.0
+offset_top = -490.0
+offset_right = 2716.0
+offset_bottom = 1558.0
+grow_vertical = 0
+scale = Vector2(0.25, 0.25)
+texture_normal = ExtResource("3_y1jrt")
+
+[node name="Label" type="Label" parent="StartUI/Bulle"]
+layout_mode = 0
+offset_left = -192.0
+offset_top = 616.0
+offset_right = 2256.0
+offset_bottom = 1531.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 90
+text = "Cliquer pour commencer 
+le boss fight 
+
+(Z,Q,S,D) pour se deplacer 
+J pour taper 
+k pour se tp "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tuto" type="TextureRect" parent="StartUI"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -84.0
+offset_top = -480.0
+offset_right = 1964.0
+offset_bottom = 1568.0
+grow_vertical = 0
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_y1jrt")
+
+[node name="Label" type="Label" parent="StartUI/Tuto"]
+layout_mode = 0
+offset_left = -192.0
+offset_top = 616.0
+offset_right = 2256.0
+offset_bottom = 1531.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_mue4o")
+theme_override_font_sizes/font_size = 100
+text = "Tu peux taper quand les 
+saiyans n'ont pas de limites
+sinon Look to the horizon"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="StartUI"]
+layout_mode = 0
+offset_left = 412.0
+offset_top = 47.0
+offset_right = 764.0
+offset_bottom = 150.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_ke61b")
+theme_override_font_sizes/font_size = 100
+text = "FRANCOIS 
+"
+
+[node name="Label" type="Label" parent="StartUI/Label"]
+layout_mode = 0
+offset_left = -38.0
+offset_top = 76.0
+offset_right = 400.0
+offset_bottom = 130.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_ke61b")
+theme_override_font_sizes/font_size = 50
+text = "(Mais que le boss Ylhan)"
+
+[connection signal="pressed" from="StartUI/Bulle" to="." method="_on_bulle_pressed"]
